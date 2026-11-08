@@ -1,0 +1,6 @@
+.venv
+artifacts
+data
+model_repository
+results
+**/__pycache__

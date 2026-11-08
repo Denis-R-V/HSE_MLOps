@@ -1,0 +1,9 @@
+torch
+torchvision
+onnx
+onnxscript
+numpy
+pillow
+openvino==2026.3.0
+nncf
+tritonclient[grpc]
