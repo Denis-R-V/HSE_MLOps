@@ -16,7 +16,6 @@ from nimbus.storage.db import get_connection
 from tools.check_lost_response import snapshot
 from tools.eval_support import domain_server, lost_reply, reset, sandbox
 
-
 ALICE = os.environ["TOKEN_ALICE"]
 BORIS = os.environ["TOKEN_BORIS"]
 
@@ -239,7 +238,7 @@ def check_update():
     # Исходное правило
     verify(2, "превышает")
 
-    # Создаём новую версию документа
+    # Создаем новую версию документа
     new = dict(
         current,
         version=3,
@@ -252,7 +251,7 @@ def check_update():
 
     current["status"] = "obsolete"
 
-    # Изменённый корпус хранится во временной директории
+    # Измененный корпус хранится во временной директории
     with TemporaryDirectory() as tmp, patch.object(
         retrieval,
         "ROOT",

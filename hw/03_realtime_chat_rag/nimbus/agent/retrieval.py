@@ -1,19 +1,13 @@
 import json
 import textwrap
-import tomllib
 from functools import lru_cache
-from pathlib import Path
 
 from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
 
+from nimbus.config import RETRIEVAL as CONFIG
+from nimbus.config import ROOT
 from nimbus.storage.db import get_connection
-
-
-ROOT = Path(__file__).resolve().parents[2]
-
-with (ROOT / "pyproject.toml").open("rb") as file:
-    CONFIG = tomllib.load(file)["tool"]["nimbus"]["retrieval"]
 
 
 @lru_cache(maxsize=1)
@@ -49,14 +43,16 @@ def load_chunks() -> list[dict]:
             )
 
             for chunk_id, content in enumerate(parts):
-                chunks.append({
-                    "document_id": doc["document_id"],
-                    "version": doc["version"],
-                    "chunk_id": chunk_id,
-                    "title": doc["title"],
-                    "content": content,
-                    "source_kind": doc["source_kind"],
-                })
+                chunks.append(
+                    {
+                        "document_id": doc["document_id"],
+                        "version": doc["version"],
+                        "chunk_id": chunk_id,
+                        "title": doc["title"],
+                        "content": content,
+                        "source_kind": doc["source_kind"],
+                    }
+                )
 
     return chunks
 
@@ -67,10 +63,7 @@ def index_knowledge() -> int:
     if not chunks:
         raise ValueError("No knowledge chunks found")
 
-    texts = [
-        f"passage: {chunk['title']}\n{chunk['content']}"
-        for chunk in chunks
-    ]
+    texts = [f"passage: {chunk['title']}\n{chunk['content']}" for chunk in chunks]
 
     embeddings = get_model().encode(
         texts,
@@ -95,10 +88,7 @@ def index_knowledge() -> int:
         register_vector(conn)
 
         with conn.cursor() as cur:
-            cur.execute(
-                "LOCK TABLE agent.knowledge_chunks "
-                "IN SHARE ROW EXCLUSIVE MODE"
-            )
+            cur.execute("LOCK TABLE agent.knowledge_chunks IN SHARE ROW EXCLUSIVE MODE")
 
             cur.execute("DELETE FROM agent.knowledge_chunks")
 

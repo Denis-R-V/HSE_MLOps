@@ -1,18 +1,18 @@
-import os
+import asyncio
+import re
 from typing import Annotated
 from uuid import UUID, uuid4
 
-import asyncio
 import httpx
 from fastapi import HTTPException
 from openai import pydantic_function_tool
 from psycopg.errors import UniqueViolation
-from pydantic import Field, validate_call, ValidationError
+from pydantic import Field, ValidationError, validate_call
 
 from nimbus.api.auth import TOKENS
 from nimbus.api.schemas import Ticket, TicketCreate
+from nimbus.config import AGENT, ROOT, domain_url
 from nimbus.storage.db import get_connection
-
 
 Key = Annotated[
     str,
@@ -126,12 +126,9 @@ def confirm_proposal(
                     "Key already used",
                 ) from exc
 
-    payload = {
-        field: row[field]
-        for field in TicketCreate.model_fields
-    }
+    payload = {field: row[field] for field in TicketCreate.model_fields}
 
-    url = os.getenv("DOMAIN_URL", "http://127.0.0.1:8002")
+    url = domain_url()
 
     response = httpx.post(
         f"{url}/tickets",
@@ -140,7 +137,7 @@ def confirm_proposal(
             "Idempotency-Key": f"proposal-{proposal_id.hex}",
         },
         json=payload,
-        timeout=10,
+        timeout=AGENT["domain_timeout"],
         trust_env=False,
     )
 
@@ -148,10 +145,7 @@ def confirm_proposal(
 
     ticket = Ticket.model_validate_json(response.content)
 
-    if (
-        ticket.user_id != user_id
-        or any(getattr(ticket, k) != v for k, v in payload.items())
-    ):
+    if ticket.user_id != user_id or any(getattr(ticket, k) != v for k, v in payload.items()):
         raise HTTPException(502, "Inconsistent ticket response")
 
     with get_connection() as conn:
@@ -196,11 +190,16 @@ DRAFT_TOOL = pydantic_function_tool(
 )
 
 
-DRAFT_PROMPT = """Составь черновик на русском языке по сообщению пользователя.
-Для загрузки файлов service_id=upload, для входа auth, для поиска search.
-При ошибке или замедлении ставь P2, для консультации P3.
-Описание — одно короткое предложение о наблюдаемой проблеме. Без приветствий, последствий и домыслов. Сохраняй имена файлов точно.
-При правке верни полный обновлённый черновик. Ничего не отправляй."""
+DRAFT_PROMPT = (ROOT / "prompts/draft.txt").read_text(encoding="utf-8").strip()
+
+
+def ticket_action(question: str) -> str | None:
+    text = question.strip().lower()
+    if re.match(r"^(измени|исправь|обнови)\s+(текст|черновик|обращение)\b", text):
+        return "edit"
+    if re.match(r"^(подготовь|создай|составь)\s+(обращение|заявку|тикет)\b", text):
+        return "draft"
+    return None
 
 
 async def draft_from_message(
@@ -210,9 +209,7 @@ async def draft_from_message(
     question: str,
     edit: bool,
 ) -> str:
-    messages = [
-        {"role": "system", "content": DRAFT_PROMPT}
-    ]
+    messages = [{"role": "system", "content": DRAFT_PROMPT}]
 
     if edit:
         previous = await asyncio.to_thread(
@@ -224,18 +221,22 @@ async def draft_from_message(
         if previous is None:
             return "В этом диалоге нет черновика для изменения."
 
-        messages.append({
-            "role": "assistant",
-            "content": previous.model_dump_json(),
-        })
+        messages.append(
+            {
+                "role": "assistant",
+                "content": previous.model_dump_json(),
+            }
+        )
 
-    messages.append({
-        "role": "user",
-        "content": question,
-    })
+    messages.append(
+        {
+            "role": "user",
+            "content": question,
+        }
+    )
 
     response = await llm.chat.completions.create(
-        model="qwen",
+        model=AGENT["model"],
         messages=messages,
         tools=[DRAFT_TOOL],
         tool_choice={
@@ -243,8 +244,8 @@ async def draft_from_message(
             "function": {"name": "prepare_ticket"},
         },
         parallel_tool_calls=False,
-        temperature=0,
-        max_tokens=512,
+        temperature=AGENT["temperature"],
+        max_tokens=AGENT["draft_max_tokens"],
     )
 
     choice = response.choices[0]
@@ -258,9 +259,7 @@ async def draft_from_message(
         return "Не удалось сформировать черновик."
 
     try:
-        body = TicketCreate.model_validate_json(
-            calls[0].function.arguments
-        )
+        body = TicketCreate.model_validate_json(calls[0].function.arguments)
     except ValidationError:
         return "Модель вернула некорректный черновик."
 
@@ -274,7 +273,4 @@ async def draft_from_message(
         body,
     )
 
-    return (
-        "Черновик сохранён. Обращение ещё не отправлено.\n"
-        + proposal.model_dump_json(indent=2)
-    )
+    return "Черновик сохранён. Обращение ещё не отправлено.\n" + proposal.model_dump_json(indent=2)

@@ -4,7 +4,7 @@
     "dev-10": false
   },
   "candidate": {
-    "dev-01": null,
-    "dev-10": null
+    "dev-01": true,
+    "dev-10": true
   }
 }

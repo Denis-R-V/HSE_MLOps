@@ -1,38 +1,30 @@
 import asyncio
 import json
+import logging
 from contextlib import asynccontextmanager
 from time import perf_counter
 
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from openai import (
     APIConnectionError,
     APIStatusError,
     APITimeoutError,
-    AsyncOpenAI,
-    DefaultAsyncHttpxClient,
     LengthFinishReasonError,
 )
 from pydantic import BaseModel, Field
 
-from nimbus.agent.engine import ask
+from nimbus.agent.engine import AgentError, ask
 from nimbus.agent.history import chat_turn
-from nimbus.api.auth import security
+from nimbus.api.auth import BearerAuth
+from nimbus.config import AGENT, domain_url, model_client
 from nimbus.tracing import Trace
 
 
 @asynccontextmanager
 async def lifespan(app):
-    async with AsyncOpenAI(
-        base_url="http://127.0.0.1:8001/v1",
-        api_key="EMPTY",
-        http_client=DefaultAsyncHttpxClient(
-            trust_env=False,
-        ),
-        max_retries=0,
-        timeout=60,
-    ) as llm:
+    async with model_client() as llm:
         app.state.llm = llm
         yield
 
@@ -63,7 +55,7 @@ class ChatRequest(
 async def chat(
     body: ChatRequest,
     request: Request,
-    auth=Depends(security),
+    auth: BearerAuth,
 ):
     if auth is None:
         raise HTTPException(401, "Missing token")
@@ -109,10 +101,12 @@ async def chat(
 
             trace.observe(kind, data)
 
-            queue.put_nowait((
-                kind,
-                {"request_id": rid, **data},
-            ))
+            queue.put_nowait(
+                (
+                    kind,
+                    {"request_id": rid, **data},
+                )
+            )
 
         try:
             async with chat_turn(
@@ -120,20 +114,18 @@ async def chat(
                 body.conversation_id,
                 body.question,
             ) as turn:
-
                 rid = str(turn.request_id)
 
                 await emit("start")
 
                 async with httpx.AsyncClient(
-                    base_url="http://127.0.0.1:8002",
+                    base_url=domain_url(),
                     headers={
                         "Authorization": f"Bearer {token}",
                     },
-                    timeout=10,
+                    timeout=AGENT["domain_timeout"],
                     trust_env=False,
                 ) as domain:
-
                     answer = await ask(
                         request.app.state.llm,
                         domain,
@@ -168,6 +160,9 @@ async def chat(
                 detail="request_timeout",
             )
 
+        except AgentError as exc:
+            await emit("error", code=502, detail=exc.code)
+
         except LengthFinishReasonError:
             await emit(
                 "error",
@@ -196,7 +191,8 @@ async def chat(
                 detail="domain_http_error",
             )
 
-        except Exception:
+        except Exception as exc:  # noqa: BLE001 - SSE must end even on an unexpected error.
+            logging.getLogger(__name__).error("Chat %s failed (%s)", rid, type(exc).__name__)
             await emit(
                 "error",
                 code=500,

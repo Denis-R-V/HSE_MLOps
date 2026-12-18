@@ -4,10 +4,10 @@
 PY = uv run --locked python
 SERVE = uv run --locked uvicorn
 
-.PHONY: help setup infra init domain chat test check dev eval grade load mock concurrency stop
+.PHONY: help setup infra init domain chat test check dev eval grade verify load mock concurrency stop
 
 help:
->@echo setup infra init domain chat test check dev eval grade load mock concurrency stop
+>@echo setup infra init domain chat test check dev eval grade verify load mock concurrency stop
 
 setup:
 >uv sync --locked --python 3.12
@@ -32,6 +32,7 @@ chat:
 >$(SERVE) nimbus.api.chat:app --host 127.0.0.1 --port 8000
 
 test:
+>$(PY) -m unittest tools.test_agent
 >$(PY) -m tools.check_regression
 
 check:
@@ -45,6 +46,9 @@ eval:
 
 grade:
 >$(PY) -m tools.run_eval --grade
+
+verify:
+>$(PY) -m tools.metrics
 
 load:
 >$(PY) -m tools.run_load candidate

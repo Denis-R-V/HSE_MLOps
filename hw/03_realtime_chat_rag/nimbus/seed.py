@@ -3,7 +3,6 @@ from pathlib import Path
 
 from nimbus.storage.db import get_connection
 
-
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
@@ -12,10 +11,9 @@ def seed_domain():
         (DATA_DIR / "service_state.json").read_text(encoding="utf-8")
     )
 
-    with get_connection() as conn:
-        with conn.cursor() as cur:
-            cur.executemany(
-                """
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.executemany(
+            """
                 INSERT INTO domain.accounts (
                     tenant_id, name, plan, region,
                     storage_used_gib, storage_limit_gib
@@ -26,11 +24,11 @@ def seed_domain():
                 )
                 ON CONFLICT (tenant_id) DO NOTHING
                 """,
-                state["accounts"],
-            )
+            state["accounts"],
+        )
 
-            cur.executemany(
-                """
+        cur.executemany(
+            """
                 INSERT INTO domain.identities (
                     user_id, tenant_id, role
                 )
@@ -39,11 +37,11 @@ def seed_domain():
                 )
                 ON CONFLICT (user_id) DO NOTHING
                 """,
-                state["identities"],
-            )
+            state["identities"],
+        )
 
-            cur.executemany(
-                """
+        cur.executemany(
+            """
                 INSERT INTO domain.service_statuses (
                     service_id, region, status,
                     incident_id, description
@@ -54,11 +52,11 @@ def seed_domain():
                 )
                 ON CONFLICT (service_id, region) DO NOTHING
                 """,
-                state["service_statuses"],
-            )
+            state["service_statuses"],
+        )
 
-            cur.executemany(
-                """
+        cur.executemany(
+            """
                 INSERT INTO domain.tickets (
                     ticket_id, user_id, tenant_id, service_id,
                     subject, description, priority, status
@@ -70,8 +68,8 @@ def seed_domain():
                 )
                 ON CONFLICT (ticket_id) DO NOTHING
                 """,
-                state["tickets"],
-            )
+            state["tickets"],
+        )
 
 
 if __name__ == "__main__":

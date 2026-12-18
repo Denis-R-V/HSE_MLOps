@@ -7,7 +7,6 @@ from nimbus.api.auth import get_current_user
 from nimbus.api.schemas import Account, ServiceStatus, Ticket, TicketCreate
 from nimbus.storage.db import get_connection
 
-
 app = FastAPI(title="NimbusDesk API")
 
 CurrentUser = Annotated[str, Depends(get_current_user)]

@@ -5,7 +5,6 @@ from pathlib import Path
 from time import perf_counter
 from uuid import UUID
 
-
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "traces"
 
@@ -15,7 +14,9 @@ def config_id():
 
     files = [
         *sorted((ROOT / "nimbus").rglob("*.py")),
-        ROOT / "prompts/candidate.txt",
+        *sorted((ROOT / "prompts").glob("*.txt")),
+        ROOT / "compose.yaml",
+        ROOT / "nimbus/storage/schema.sql",
         ROOT / "data/knowledge.jsonl",
         ROOT / "pyproject.toml",
     ]
@@ -40,11 +41,7 @@ def tool_summary(result):
         "priority",
     )
 
-    out = {
-        k: result[k]
-        for k in fields
-        if k in result
-    }
+    out = {k: result[k] for k in fields if k in result}
 
     if "facts" in result:
         out["fact_count"] = len(result["facts"])
@@ -56,11 +53,7 @@ def tool_summary(result):
                 "version": c["version"],
                 "chunk": c["chunk_id"],
                 "score": round(c["score"], 4),
-                "decision": (
-                    "included"
-                    if c["source_kind"] == "manual"
-                    else "filtered"
-                ),
+                "decision": ("included" if c["source_kind"] == "manual" else "filtered"),
             }
             for c in result["chunks"]
         ]
@@ -83,11 +76,13 @@ class Trace:
         )
 
     def add(self, kind, **data):
-        self.events.append({
-            "ms": self.ms(),
-            "event": kind,
-            **data,
-        })
+        self.events.append(
+            {
+                "ms": self.ms(),
+                "event": kind,
+                **data,
+            }
+        )
 
     def observe(self, kind, data):
         if kind == "tool":
@@ -107,21 +102,13 @@ class Trace:
             self.add(
                 kind,
                 code=data["code"],
-                reason=(
-                    data["detail"]
-                    if data["code"] >= 500
-                    else "rejected"
-                ),
+                reason=(data["detail"] if data["code"] >= 500 else "rejected"),
             )
 
         if kind in ("done", "error"):
             self.total = data["total_ms"]
 
-            self.status = (
-                "completed"
-                if kind == "done"
-                else "failed"
-            )
+            self.status = "completed" if kind == "done" else "failed"
 
             if data.get("code") == 504:
                 self.status = "timeout"
@@ -147,15 +134,8 @@ class Trace:
             "config_id": CONFIG,
             "status": status,
             "ttft_ms": ttft_ms,
-            "total_ms": (
-                self.total
-                if self.total is not None
-                else self.ms()
-            ),
-            "tokens": sum(
-                e.get("tokens", 0)
-                for e in self.events
-            ),
+            "total_ms": (self.total if self.total is not None else self.ms()),
+            "tokens": sum(e.get("tokens", 0) for e in self.events),
             "events": self.events,
         }
 

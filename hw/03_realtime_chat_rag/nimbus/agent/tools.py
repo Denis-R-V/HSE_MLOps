@@ -1,13 +1,13 @@
+import asyncio
 from typing import Literal
 
-import asyncio
 import httpx
 from openai import pydantic_function_tool
 from pydantic import BaseModel, Field, ValidationError
 
-from nimbus.api.schemas import Account, ServiceStatus, Ticket
 from nimbus.agent.memory import recall
 from nimbus.agent.retrieval import search_knowledge
+from nimbus.api.schemas import Account, ServiceStatus, Ticket
 
 
 class AccountArgs(BaseModel, extra="forbid"):
@@ -67,10 +67,7 @@ TOOL_ARGS = {
     "recall_memory": RecallArgs,
 }
 
-TOOLS = [
-    pydantic_function_tool(schema, name=name)
-    for name, schema in TOOL_ARGS.items()
-]
+TOOLS = [pydantic_function_tool(schema, name=name) for name, schema in TOOL_ARGS.items()]
 
 
 async def execute_tool(
@@ -98,7 +95,7 @@ async def execute_tool(
         )
 
         return RecallResult(facts=rows).model_dump()
-    
+
     if isinstance(args, SearchArgs):
         rows = await asyncio.to_thread(
             search_knowledge,
@@ -108,7 +105,7 @@ async def execute_tool(
         result = SearchResult(chunks=rows)
 
         return result.model_dump()
-    
+
     if isinstance(args, AccountArgs):
         path, result_type = "/account", Account
     elif isinstance(args, StatusArgs):

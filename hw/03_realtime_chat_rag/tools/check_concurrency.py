@@ -121,7 +121,7 @@ def main():
                 else:
                     raise RuntimeError("Missing done event")
 
-        # Даём серверу время обработать отключение
+        # Даем серверу время обработать отключение
         for _ in range(50):
             state = get_state(rid1)
 
@@ -150,6 +150,7 @@ def main():
 
 def make_test_app():
     import asyncio
+
     from nimbus.api import chat
 
     async def controlled_ask(
