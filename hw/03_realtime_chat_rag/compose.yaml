@@ -1,0 +1,44 @@
+name: nimbusdesk
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg16
+    environment:
+      POSTGRES_DB: nimbusdesk
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./nimbus/storage/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbusdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  vllm:
+    image: vllm/vllm-openai:v0.33.0
+    gpus: all
+    shm_size: "2gb"
+    environment:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    command:
+      - --model=Qwen/Qwen2.5-7B-Instruct
+      - --served-model-name=qwen
+      - --dtype=bfloat16
+      - --gpu-memory-utilization=0.80
+      - --max-model-len=8192
+      - --max-num-seqs=4
+      - --enable-auto-tool-choice
+      - --tool-call-parser=hermes
+      - --enforce-eager
+
+volumes:
+  hf_cache:
+  postgres_data:

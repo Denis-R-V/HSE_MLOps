@@ -1,0 +1,42 @@
+[project]
+name = "nimbusdesk"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "httpx>=0.29.0",
+    "openai>=3.71.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.nimbus.retrieval]
+model = "intfloat/multilingual-e5-small"
+device = "cpu"
+chunk_size = 400
+top_k = 3
+
+[tool.nimbus.agent]
+model = "qwen"
+base_url = "http://127.0.0.1:8001/v1"
+domain_url = "http://127.0.0.1:8002"
+temperature = 0
+max_steps = 4
+max_tokens = 256
+draft_max_tokens = 512
+request_timeout = 90
+model_timeout = 60
+domain_timeout = 10

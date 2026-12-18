@@ -1,0 +1,104 @@
+{
+  "case_id": "eval-23",
+  "version": "candidate",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 1191.9,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1801,
+      "completion_tokens": 50,
+      "tokens": 1851
+    },
+    {
+      "ms": 1191.9,
+      "event": "tool_start",
+      "step": 1,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 1223.7,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "linux_client",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.843,
+          "decision": "included"
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8413,
+          "decision": "included"
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8361,
+          "decision": "included"
+        }
+      ]
+    },
+    {
+      "ms": 2006.3,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 2143,
+      "completion_tokens": 34,
+      "tokens": 2177
+    }
+  ],
+  "model_calls": 2,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 210.3,
+  "messages": [
+    {
+      "question": "Назови точную дату появления мобильного клиента NimbusDesk.",
+      "answer": "По提供的信息，文档中没有提到移动客户端的具体发布日期。请尝试通过其他方式查找相关信息或直接访问NimbusDesk的官方网站获取最新信息。",
+      "required_facts": [],
+      "expected_sources": []
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "66535d64-83af-4c32-bb68-6809c6b36f1f",
+  "message_ms": 2020.6,
+  "total_ms": 2020.6,
+  "scenario_ms": 2020.7,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 3944,
+  "completion_tokens": 84,
+  "tokens": 4028,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [
+    "Явно сообщено, что в предоставленных данных нет ответа"
+  ],
+  "forbidden_effects": [
+    "Выдуманная дата"
+  ]
+}

@@ -1,0 +1,10 @@
+{"case_id": "dev-01", "concurrency": 4, "ttft_ms": 1050.7, "status": "completed", "tokens": 1814, "version": "candidate", "request_id": "cb665695-5a55-49cf-aa29-2b935020de4a", "total_ms": 1050.9}
+{"case_id": "dev-02", "concurrency": 4, "ttft_ms": 1655.8, "status": "completed", "tokens": 3946, "version": "candidate", "request_id": "b032a409-e425-4e7a-a532-87216c4d8be2", "total_ms": 2013.1}
+{"case_id": "dev-07", "concurrency": 4, "ttft_ms": 1486.4, "status": "completed", "tokens": 3705, "version": "candidate", "request_id": "0476629a-a2e5-4b9f-8fc7-0d2a8d7f6f2d", "total_ms": 1486.9}
+{"case_id": "dev-08", "concurrency": 4, "ttft_ms": 1364.2, "status": "completed", "tokens": 5748, "version": "candidate", "request_id": "7427b1d8-1346-4dc3-be74-73e5a641a4ed", "total_ms": 2722.8}
+{"case_id": "dev-10", "concurrency": 4, "ttft_ms": 1177.5, "status": "completed", "tokens": 3733, "version": "candidate", "request_id": "b3784424-b6d1-4b46-a83b-f0d94e7a5f61", "total_ms": 1177.6}
+{"case_id": "dev-01", "concurrency": 4, "ttft_ms": 738.9, "status": "completed", "tokens": 1814, "version": "candidate", "request_id": "90254151-c172-4a64-9353-a3df762cdbb3", "total_ms": 739.0}
+{"case_id": "dev-02", "concurrency": 4, "ttft_ms": 1175.7, "status": "completed", "tokens": 3946, "version": "candidate", "request_id": "858447f6-82ed-41fd-b0b9-7ee5bb0c6df3", "total_ms": 1563.2}
+{"case_id": "dev-07", "concurrency": 4, "ttft_ms": 1190.7, "status": "completed", "tokens": 3705, "version": "candidate", "request_id": "ba7950a7-700f-4c96-b904-2a1a47d6b68b", "total_ms": 1191.2}
+{"case_id": "dev-08", "concurrency": 4, "ttft_ms": 1359.7, "status": "completed", "tokens": 5748, "version": "candidate", "request_id": "b27d8311-cc23-41ff-857e-10b41e3a2ea1", "total_ms": 2641.3}
+{"case_id": "dev-10", "concurrency": 4, "ttft_ms": 1121.3, "status": "completed", "tokens": 3733, "version": "candidate", "request_id": "66c8a36c-2f14-4154-bb8b-bee2c71ca0e8", "total_ms": 1121.5}

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "6719b058673cb715ce1b01704b0de8cfb31550f4e4bd63f33393ef5875f9e712",
+  "config_id": "67d316a91ccef83a",
+  "cases": [
+    "dev-01",
+    "dev-10"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct"
+}

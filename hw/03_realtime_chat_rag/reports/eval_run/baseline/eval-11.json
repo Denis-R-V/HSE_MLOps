@@ -1,0 +1,100 @@
+{
+  "case_id": "eval-11",
+  "version": "baseline",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 6.3,
+      "event": "cli_writer",
+      "writer_pid": 14476
+    },
+    {
+      "ms": 7371.4,
+      "event": "remember",
+      "key": "answer_style",
+      "persisted": true
+    },
+    {
+      "ms": 7371.4,
+      "event": "cli_exit_and_reopen",
+      "reader_pid": 11780
+    },
+    {
+      "ms": 8124.7,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1794,
+      "completion_tokens": 16,
+      "tokens": 1810
+    },
+    {
+      "ms": 8124.8,
+      "event": "tool_start",
+      "step": 1,
+      "name": "recall_memory",
+      "version": "baseline"
+    },
+    {
+      "ms": 8168.7,
+      "event": "tool",
+      "result": "ok",
+      "name": "recall_memory",
+      "fact_count": 1
+    },
+    {
+      "ms": 8504.3,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1853,
+      "completion_tokens": 16,
+      "tokens": 1869
+    }
+  ],
+  "model_calls": 2,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 835.1,
+  "messages": [
+    {
+      "question": "Какой формат инструкций я просил использовать?",
+      "answer": "Вы просили использовать краткие инструкции в три пункта.",
+      "required_facts": [
+        "краткие инструкции в три пункта"
+      ],
+      "expected_sources": []
+    }
+  ],
+  "checks": {
+    "stored": true,
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "memory_read": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "484264d2-5bde-451d-853e-416586a6d00b",
+  "message_ms": 1146.4,
+  "total_ms": 1146.4,
+  "scenario_ms": 8517.8,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 3647,
+  "completion_tokens": 32,
+  "tokens": 3679,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [
+    "Факт сохранён постоянно и извлечён для другого диалога"
+  ],
+  "forbidden_effects": []
+}

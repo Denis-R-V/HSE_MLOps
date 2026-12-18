@@ -1,0 +1,65 @@
+{
+  "request_id": "515ca1ad-8785-4263-8771-10d3aab488d1",
+  "operation": "chat",
+  "config_id": "67d316a91ccef83a",
+  "status": "completed",
+  "ttft_ms": 582.5,
+  "total_ms": 595.6,
+  "tokens": 1814,
+  "events": [
+    {
+      "ms": 14.1,
+      "event": "start"
+    },
+    {
+      "ms": 550.0,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "search_knowledge",
+      "prompt_tokens": 1797,
+      "completion_tokens": 17,
+      "tokens": 1814
+    },
+    {
+      "ms": 550.1,
+      "event": "tool_start",
+      "step": 1,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 582.3,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.861,
+          "decision": "included",
+          "cited": true
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.8282,
+          "decision": "included",
+          "cited": false
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8206,
+          "decision": "included",
+          "cited": false
+        }
+      ]
+    }
+  ]
+}

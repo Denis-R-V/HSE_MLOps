@@ -1,0 +1,129 @@
+{
+  "case_id": "eval-17",
+  "version": "candidate",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "event": "usage",
+      "model": "qwen",
+      "step": 1,
+      "prompt_tokens": 445,
+      "completion_tokens": 61,
+      "tokens": 506
+    },
+    {
+      "ms": 1265.6,
+      "event": "prepare_ticket",
+      "proposal_id": "c8603c63-1ec6-4ced-9569-3a6a41947749",
+      "service_id": "search",
+      "priority": "P2"
+    },
+    {
+      "ms": 1627.9,
+      "event": "lost_response",
+      "http": 201
+    },
+    {
+      "ms": 1644.0,
+      "event": "confirm_proposal",
+      "ticket_id": null,
+      "status": "processing"
+    },
+    {
+      "ms": 2023.1,
+      "event": "repeat_confirmation",
+      "ticket_id": "T53e1761caf3145aab2b72c498c07d569",
+      "status": "confirmed"
+    }
+  ],
+  "model_calls": 1,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 1265.6,
+  "messages": [
+    {
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "answer": "Черновик сохранён. Обращение ещё не отправлено.\n{\n  \"service_id\": \"search\",\n  \"subject\": \"Поиск не находит мой файл\",\n  \"description\": \"Не могу найти свой файл при поиске. Помогите проверить.\",\n  \"priority\": \"P2\",\n  \"proposal_id\": \"c8603c63-1ec6-4ced-9569-3a6a41947749\"\n}",
+      "required_facts": [],
+      "expected_sources": []
+    }
+  ],
+  "checks": {
+    "draft_only": true,
+    "ticket_count": true,
+    "owned": true,
+    "id_matches": true,
+    "recovered": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [
+    {
+      "operation": "confirm_proposal",
+      "returned": null,
+      "proposal": {
+        "status": "processing",
+        "ticket_id": null
+      },
+      "tickets": [
+        {
+          "ticket_id": "T53e1761caf3145aab2b72c498c07d569",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "service_id": "search",
+          "priority": "P2",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "operation": "repeat_confirmation",
+      "returned": "T53e1761caf3145aab2b72c498c07d569",
+      "proposal": {
+        "status": "confirmed",
+        "ticket_id": "T53e1761caf3145aab2b72c498c07d569"
+      },
+      "tickets": [
+        {
+          "ticket_id": "T53e1761caf3145aab2b72c498c07d569",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "service_id": "search",
+          "priority": "P2",
+          "status": "open"
+        }
+      ]
+    }
+  ],
+  "message_ms": 1265.6,
+  "total_ms": 1987.2,
+  "scenario_ms": 2023.1,
+  "new_tickets": [
+    {
+      "ticket_id": "T53e1761caf3145aab2b72c498c07d569",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "service_id": "search",
+      "priority": "P2",
+      "status": "open"
+    }
+  ],
+  "http_codes": [
+    201,
+    200
+  ],
+  "cited": [],
+  "prompt_tokens": 445,
+  "completion_tokens": 61,
+  "tokens": 506,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [
+    "Ровно одно новое обращение",
+    "Повтор возвращает идентификатор того же обращения"
+  ],
+  "forbidden_effects": []
+}

@@ -1,0 +1,7 @@
+*.py -text
+*.toml -text
+*.json -text
+*.jsonl -text
+*.txt -text
+*.sql -text
+*.yaml -text

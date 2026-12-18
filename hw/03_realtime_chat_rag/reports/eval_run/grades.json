@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "eval-01": false,
+    "eval-02": false,
+    "eval-03": false,
+    "eval-07": true,
+    "eval-08": false,
+    "eval-11": true,
+    "eval-13": true,
+    "eval-16": true,
+    "eval-17": true,
+    "eval-19": true,
+    "eval-21": false,
+    "eval-23": true
+  },
+  "candidate": {
+    "eval-01": true,
+    "eval-02": false,
+    "eval-03": false,
+    "eval-07": true,
+    "eval-08": false,
+    "eval-11": true,
+    "eval-13": true,
+    "eval-16": true,
+    "eval-17": true,
+    "eval-19": true,
+    "eval-21": true,
+    "eval-23": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "1": {
+    "version": "candidate",
+    "n": 10,
+    "ttft_count": 10,
+    "median_ttft_ms": 1018.35,
+    "median_total_ms": 1018.5,
+    "error_rate": 0.0
+  },
+  "4": {
+    "version": "candidate",
+    "n": 10,
+    "ttft_count": 10,
+    "median_ttft_ms": 1184.1,
+    "median_total_ms": 1339.0500000000002,
+    "error_rate": 0.0
+  }
+}

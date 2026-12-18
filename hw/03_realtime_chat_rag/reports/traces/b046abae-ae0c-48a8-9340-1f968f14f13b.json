@@ -1,0 +1,52 @@
+{
+  "request_id": "b046abae-ae0c-48a8-9340-1f968f14f13b",
+  "operation": "chat",
+  "config_id": "67d316a91ccef83a",
+  "status": "completed",
+  "ttft_ms": 531.2,
+  "total_ms": 924.7,
+  "tokens": 3705,
+  "events": [
+    {
+      "ms": 12.1,
+      "event": "start"
+    },
+    {
+      "ms": 483.4,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1793,
+      "completion_tokens": 16,
+      "tokens": 1809
+    },
+    {
+      "ms": 483.5,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "candidate"
+    },
+    {
+      "ms": 495.2,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Team",
+      "region": "eu"
+    },
+    {
+      "ms": 911.4,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1876,
+      "completion_tokens": 20,
+      "tokens": 1896
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "request_id": "54f63b80-1ed8-45a4-8f54-17b04afdd43a",
+  "operation": "chat",
+  "config_id": "67d316a91ccef83a",
+  "status": "completed",
+  "ttft_ms": 1015.2,
+  "total_ms": 2320.7,
+  "tokens": 5748,
+  "events": [
+    {
+      "ms": 11.9,
+      "event": "start"
+    },
+    {
+      "ms": 482.3,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1795,
+      "completion_tokens": 16,
+      "tokens": 1811
+    },
+    {
+      "ms": 482.4,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "candidate"
+    },
+    {
+      "ms": 494.1,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Team",
+      "region": "eu"
+    },
+    {
+      "ms": 966.4,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1878,
+      "completion_tokens": 22,
+      "tokens": 1900
+    },
+    {
+      "ms": 966.5,
+      "event": "tool_start",
+      "step": 2,
+      "name": "get_service_status",
+      "version": "candidate"
+    },
+    {
+      "ms": 978.1,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_service_status",
+      "region": "eu",
+      "service_id": "upload",
+      "incident_id": "INC-17",
+      "status": "degraded"
+    },
+    {
+      "ms": 2306.8,
+      "event": "usage",
+      "step": 3,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1972,
+      "completion_tokens": 65,
+      "tokens": 2037
+    }
+  ]
+}

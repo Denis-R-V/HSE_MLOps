@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "dev-01": false,
+    "dev-10": false
+  },
+  "candidate": {
+    "dev-01": true,
+    "dev-10": true
+  }
+}

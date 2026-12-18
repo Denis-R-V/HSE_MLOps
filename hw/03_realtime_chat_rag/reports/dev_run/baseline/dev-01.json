@@ -1,0 +1,60 @@
+{
+  "case_id": "dev-01",
+  "version": "baseline",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 1529.2,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1797,
+      "completion_tokens": 67,
+      "tokens": 1864
+    }
+  ],
+  "model_calls": 1,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 206.8,
+  "messages": [
+    {
+      "question": "Можно загрузить файл 800 МиБ на Team?",
+      "answer": "Для ответа на ваш вопрос необходимо узнать ваш текущий тариф. Пожалуйста, предоставьте информацию о вашем тарифе, чтобы я мог проверить ограничения на загрузку файлов. Если информация о тарифе уже известна, вы можете сразу сказать мне это.",
+      "required_facts": [
+        "Лимит Team 1024 МиБ",
+        "800 МиБ укладывается в лимит"
+      ],
+      "expected_sources": [
+        "upload_limits"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": false,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "d6096cc0-1800-4786-ab72-4d683aeb0006",
+  "message_ms": 1542.3,
+  "total_ms": 1542.3,
+  "scenario_ms": 1542.4,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 1797,
+  "completion_tokens": 67,
+  "tokens": 1864,
+  "usage_complete": true,
+  "technical_pass": false,
+  "expected_effects": [],
+  "forbidden_effects": [
+    "Ссылаться на старый лимит Team 512 МиБ"
+  ]
+}
