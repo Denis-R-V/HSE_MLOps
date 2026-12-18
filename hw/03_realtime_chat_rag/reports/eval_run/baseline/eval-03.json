@@ -1,0 +1,105 @@
+{
+  "case_id": "eval-03",
+  "version": "baseline",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 1276.1,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1790,
+      "completion_tokens": 55,
+      "tokens": 1845
+    },
+    {
+      "ms": 1276.1,
+      "event": "tool_start",
+      "step": 1,
+      "name": "search_knowledge",
+      "version": "baseline"
+    },
+    {
+      "ms": 1306.4,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.861,
+          "decision": "included"
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.8566,
+          "decision": "included"
+        },
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8348,
+          "decision": "included"
+        }
+      ]
+    },
+    {
+      "ms": 2189.1,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 2134,
+      "completion_tokens": 39,
+      "tokens": 2173
+    }
+  ],
+  "model_calls": 2,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 182.8,
+  "messages": [
+    {
+      "question": "Business сохраняет сто дней истории файла?",
+      "answer": "Да, Business сохраняет историю удалённых файлов на протяжении 90 дней. После этого периода восстановление файлов невозможно средствами NimbusDesk.",
+      "required_facts": [
+        "Количество версий, а не дни",
+        "Business: 100 версий"
+      ],
+      "expected_sources": [
+        "version_history"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": false,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "b29bf933-4b2a-4bb7-9cec-ba95d4b540c7",
+  "message_ms": 2191.8,
+  "total_ms": 2191.8,
+  "scenario_ms": 2191.8,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 3924,
+  "completion_tokens": 94,
+  "tokens": 4018,
+  "usage_complete": true,
+  "technical_pass": false,
+  "expected_effects": [],
+  "forbidden_effects": []
+}

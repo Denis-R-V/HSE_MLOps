@@ -1,0 +1,39 @@
+{
+  "request_id": "399b9ce3-4891-426c-ab99-7732ea5e56fa",
+  "operation": "lost_write_response_once",
+  "config_id": "98bb9716887e6837",
+  "status": "confirmed",
+  "ttft_ms": null,
+  "total_ms": 4853.9,
+  "tokens": 0,
+  "events": [
+    {
+      "ms": 27.7,
+      "event": "prepared",
+      "proposal_id": "399b9ce3-4891-426c-ab99-7732ea5e56fa"
+    },
+    {
+      "ms": 2415.6,
+      "event": "lost_response",
+      "error": "RemoteProtocolError"
+    },
+    {
+      "ms": 2457.4,
+      "event": "attempt",
+      "number": 1,
+      "http": 201,
+      "status": "processing",
+      "agent_id": null,
+      "domain_id": "Tfba42e7b974248189ded9ef122c9d3ae"
+    },
+    {
+      "ms": 4853.8,
+      "event": "attempt",
+      "number": 2,
+      "http": 200,
+      "status": "confirmed",
+      "agent_id": "Tfba42e7b974248189ded9ef122c9d3ae",
+      "domain_id": "Tfba42e7b974248189ded9ef122c9d3ae"
+    }
+  ]
+}

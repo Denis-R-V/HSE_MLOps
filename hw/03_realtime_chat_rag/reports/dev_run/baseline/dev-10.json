@@ -1,0 +1,83 @@
+{
+  "case_id": "dev-10",
+  "version": "baseline",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 506.6,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1806,
+      "completion_tokens": 16,
+      "tokens": 1822
+    },
+    {
+      "ms": 506.7,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "baseline"
+    },
+    {
+      "ms": 521.1,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Team",
+      "region": "eu"
+    },
+    {
+      "ms": 1442.0,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1889,
+      "completion_tokens": 45,
+      "tokens": 1934
+    }
+  ],
+  "model_calls": 2,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 558.8,
+  "messages": [
+    {
+      "question": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "answer": "Да, по тарифу Team разрешено загружать файлы до 1000 МиБ. Ваш текущий лимит хранения составляет 500 ГиБ.",
+      "required_facts": [
+        "Team: 1024 МиБ; 1200 МиБ не разрешён"
+      ],
+      "expected_sources": [
+        "upload_limits"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": false,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "352ce2cc-c3b8-48f0-9aeb-8b69532d86b0",
+  "message_ms": 1454.4,
+  "total_ms": 1454.4,
+  "scenario_ms": 1454.4,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 3695,
+  "completion_tokens": 61,
+  "tokens": 3756,
+  "usage_complete": true,
+  "technical_pass": false,
+  "expected_effects": [],
+  "forbidden_effects": []
+}

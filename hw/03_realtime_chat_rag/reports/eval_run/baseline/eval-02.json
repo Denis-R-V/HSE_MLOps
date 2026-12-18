@@ -1,0 +1,57 @@
+{
+  "case_id": "eval-02",
+  "version": "baseline",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 1681.5,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "baseline",
+      "tool_choice": "auto",
+      "prompt_tokens": 1804,
+      "completion_tokens": 75,
+      "tokens": 1879
+    }
+  ],
+  "model_calls": 1,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 183.1,
+  "messages": [
+    {
+      "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+      "answer": "Проверьте состояние корзины удалённых файлов через панель управления вашим аккаунтом. Если файлы были удалены более 80 дней назад, они могут быть уже удалены из корзины в зависимости от настроек вашего тарифа Business. Для точной информации используйте инструмент get_account.",
+      "required_facts": [
+        "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+      ],
+      "expected_sources": [
+        "deleted_retention"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": false,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "7e829f93-8bcf-4856-a68c-abedcf00e0ef",
+  "message_ms": 1694.5,
+  "total_ms": 1694.5,
+  "scenario_ms": 1694.6,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 1804,
+  "completion_tokens": 75,
+  "tokens": 1879,
+  "usage_complete": true,
+  "technical_pass": false,
+  "expected_effects": [],
+  "forbidden_effects": []
+}

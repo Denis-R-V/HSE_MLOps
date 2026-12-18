@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "n": 12,
+    "technical_pass": 8,
+    "errors": 0,
+    "error_rate": 0,
+    "missing_usage": 0,
+    "median_ttft_ms": 565.7,
+    "median_total_ms": 1574.35,
+    "mean_prompt_tokens": 3025.17,
+    "mean_completion_tokens": 64.33,
+    "mean_total_tokens": 3089.5
+  },
+  "candidate": {
+    "n": 12,
+    "technical_pass": 10,
+    "errors": 0,
+    "error_rate": 0,
+    "missing_usage": 0,
+    "median_ttft_ms": 586.05,
+    "median_total_ms": 1545.6,
+    "mean_prompt_tokens": 2868.33,
+    "mean_completion_tokens": 53.83,
+    "mean_total_tokens": 2922.17
+  }
+}

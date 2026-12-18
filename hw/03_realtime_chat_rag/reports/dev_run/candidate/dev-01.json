@@ -1,0 +1,98 @@
+{
+  "case_id": "dev-01",
+  "version": "candidate",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 502.6,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "search_knowledge",
+      "prompt_tokens": 1797,
+      "completion_tokens": 17,
+      "tokens": 1814
+    },
+    {
+      "ms": 502.7,
+      "event": "tool_start",
+      "step": 1,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 536.7,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.861,
+          "decision": "included"
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.8282,
+          "decision": "included"
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8206,
+          "decision": "included"
+        }
+      ]
+    }
+  ],
+  "model_calls": 1,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 539.8,
+  "messages": [
+    {
+      "question": "Можно загрузить файл 800 МиБ на Team?",
+      "answer": "Лимит одного файла на Team — 1024 МиБ. [upload_limits v2] Файл 800 МиБ проходит по размеру.",
+      "required_facts": [
+        "Лимит Team 1024 МиБ",
+        "800 МиБ укладывается в лимит"
+      ],
+      "expected_sources": [
+        "upload_limits"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "e08409fc-ab0e-44e5-b941-01d7a48cf6ca",
+  "message_ms": 539.8,
+  "total_ms": 539.8,
+  "scenario_ms": 539.8,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [
+    "upload_limits"
+  ],
+  "prompt_tokens": 1797,
+  "completion_tokens": 17,
+  "tokens": 1814,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [],
+  "forbidden_effects": [
+    "Ссылаться на старый лимит Team 512 МиБ"
+  ]
+}

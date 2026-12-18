@@ -1,0 +1,91 @@
+{
+  "request_id": "b3784424-b6d1-4b46-a83b-f0d94e7a5f61",
+  "operation": "chat",
+  "config_id": "67d316a91ccef83a",
+  "status": "completed",
+  "ttft_ms": 1165.9,
+  "total_ms": 1168.3,
+  "tokens": 3733,
+  "events": [
+    {
+      "ms": 16.3,
+      "event": "start"
+    },
+    {
+      "ms": 603.9,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "get_account",
+      "prompt_tokens": 1806,
+      "completion_tokens": 16,
+      "tokens": 1822
+    },
+    {
+      "ms": 604.0,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "candidate"
+    },
+    {
+      "ms": 616.9,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Team",
+      "region": "eu"
+    },
+    {
+      "ms": 1125.0,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "search_knowledge",
+      "prompt_tokens": 1889,
+      "completion_tokens": 22,
+      "tokens": 1911
+    },
+    {
+      "ms": 1125.1,
+      "event": "tool_start",
+      "step": 2,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 1165.4,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8415,
+          "decision": "included",
+          "cited": true
+        },
+        {
+          "id": "plan_changes",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.8035,
+          "decision": "included",
+          "cited": false
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.7996,
+          "decision": "included",
+          "cited": false
+        }
+      ]
+    }
+  ]
+}

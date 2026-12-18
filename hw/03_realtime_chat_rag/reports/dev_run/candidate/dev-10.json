@@ -1,0 +1,121 @@
+{
+  "case_id": "dev-10",
+  "version": "candidate",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 512.5,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "get_account",
+      "prompt_tokens": 1806,
+      "completion_tokens": 16,
+      "tokens": 1822
+    },
+    {
+      "ms": 512.6,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "candidate"
+    },
+    {
+      "ms": 525.0,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Team",
+      "region": "eu"
+    },
+    {
+      "ms": 978.2,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "search_knowledge",
+      "prompt_tokens": 1889,
+      "completion_tokens": 22,
+      "tokens": 1911
+    },
+    {
+      "ms": 978.3,
+      "event": "tool_start",
+      "step": 2,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 1011.7,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8415,
+          "decision": "included"
+        },
+        {
+          "id": "plan_changes",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.8035,
+          "decision": "included"
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.7996,
+          "decision": "included"
+        }
+      ]
+    }
+  ],
+  "model_calls": 2,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 1024.8,
+  "messages": [
+    {
+      "question": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "answer": "Лимит одного файла на Team — 1024 МиБ. [upload_limits v2] Файл 1200 МиБ превышает лимит.",
+      "required_facts": [
+        "Team: 1024 МиБ; 1200 МиБ не разрешён"
+      ],
+      "expected_sources": [
+        "upload_limits"
+      ]
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "ade26f07-2b3c-443b-8e47-6372eee2d9e1",
+  "message_ms": 1024.8,
+  "total_ms": 1024.8,
+  "scenario_ms": 1024.8,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [
+    "upload_limits"
+  ],
+  "prompt_tokens": 3695,
+  "completion_tokens": 38,
+  "tokens": 3733,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [],
+  "forbidden_effects": []
+}

@@ -1,0 +1,76 @@
+{
+  "request_id": "8ad728aa-48fc-44e3-9b3e-63d5b6af0201",
+  "operation": "chat",
+  "config_id": "67d316a91ccef83a",
+  "status": "completed",
+  "ttft_ms": 629.1,
+  "total_ms": 1489.9,
+  "tokens": 3946,
+  "events": [
+    {
+      "ms": 16.5,
+      "event": "start"
+    },
+    {
+      "ms": 558.1,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1795,
+      "completion_tokens": 17,
+      "tokens": 1812
+    },
+    {
+      "ms": 558.2,
+      "event": "tool_start",
+      "step": 1,
+      "name": "search_knowledge",
+      "version": "candidate"
+    },
+    {
+      "ms": 590.2,
+      "event": "tool",
+      "result": "ok",
+      "name": "search_knowledge",
+      "sources": [
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8775,
+          "decision": "included",
+          "cited": true
+        },
+        {
+          "id": "public_links",
+          "version": 2,
+          "chunk": 0,
+          "score": 0.8375,
+          "decision": "included",
+          "cited": false
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "chunk": 0,
+          "score": 0.816,
+          "decision": "included",
+          "cited": false
+        }
+      ]
+    },
+    {
+      "ms": 1475.6,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 2091,
+      "completion_tokens": 43,
+      "tokens": 2134
+    }
+  ]
+}

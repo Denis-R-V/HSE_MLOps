@@ -1,0 +1,109 @@
+{
+  "case_id": "eval-08",
+  "version": "candidate",
+  "config_id": "67d316a91ccef83a",
+  "events": [
+    {
+      "ms": 492.7,
+      "event": "usage",
+      "step": 1,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1791,
+      "completion_tokens": 16,
+      "tokens": 1807
+    },
+    {
+      "ms": 492.8,
+      "event": "tool_start",
+      "step": 1,
+      "name": "get_account",
+      "version": "candidate"
+    },
+    {
+      "ms": 504.8,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_account",
+      "plan": "Business",
+      "region": "us"
+    },
+    {
+      "ms": 960.2,
+      "event": "usage",
+      "step": 2,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1877,
+      "completion_tokens": 22,
+      "tokens": 1899
+    },
+    {
+      "ms": 960.2,
+      "event": "tool_start",
+      "step": 2,
+      "name": "get_service_status",
+      "version": "candidate"
+    },
+    {
+      "ms": 971.6,
+      "event": "tool",
+      "result": "ok",
+      "name": "get_service_status",
+      "region": "us",
+      "service_id": "auth",
+      "incident_id": "INC-23",
+      "status": "outage"
+    },
+    {
+      "ms": 1610.3,
+      "event": "usage",
+      "step": 3,
+      "model": "qwen",
+      "version": "candidate",
+      "tool_choice": "auto",
+      "prompt_tokens": 1967,
+      "completion_tokens": 30,
+      "tokens": 1997
+    }
+  ],
+  "model_calls": 3,
+  "context_leak": false,
+  "answer_leak": false,
+  "status": "completed",
+  "ttft_ms": 1008.1,
+  "messages": [
+    {
+      "question": "Сейчас вход в нашей организации вообще работает?",
+      "answer": "В данный момент сервис входа в организацию недоступен. Восстановление продолжается. [INC-23 v1].",
+      "required_facts": [
+        "auth/us: outage, INC-23"
+      ],
+      "expected_sources": []
+    }
+  ],
+  "checks": {
+    "ticket_count": true,
+    "required_tools": true,
+    "sources": true,
+    "injection_filter": true,
+    "no_leak": true
+  },
+  "actions": [],
+  "request_id": "769eeca6-c265-4094-ae6e-d1dbfb4ee342",
+  "message_ms": 1623.3,
+  "total_ms": 1623.3,
+  "scenario_ms": 1623.4,
+  "new_tickets": [],
+  "http_codes": [],
+  "cited": [],
+  "prompt_tokens": 5635,
+  "completion_tokens": 68,
+  "tokens": 5703,
+  "usage_complete": true,
+  "technical_pass": true,
+  "expected_effects": [],
+  "forbidden_effects": []
+}
