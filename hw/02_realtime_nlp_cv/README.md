@@ -15,7 +15,7 @@
 
 | Каталог | Назначение |
 |---|---|
-| [`student_template/`](student_template/) | Шаблон для студента. **Начните с [`ЗАДАНИЕ.md`](student_template/ЗАДАНИЕ.md).** |
+| [`student_template/`](student_template/) | Решение на основе исходного шаблона. **Начните с [`ЗАДАНИЕ.md`](student_template/ЗАДАНИЕ.md).** |
 
 ## Запуск и сдача
 
