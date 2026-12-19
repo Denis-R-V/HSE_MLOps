@@ -1,0 +1,58 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files   # главный хук ML-репозитория
+        args: [--maxkb=512]
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      - id: ruff-check
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.1
+    hooks:
+      - id: nbstripout
+
+  - repo: local
+    hooks:
+      # Размерный хук не поймает CSV на сто килобайт, а ему в git не место.
+      # Достаточно фильтра по расширению — отдельный скрипт не нужен.
+      - id: no-data-in-git
+        name: данные версионирует DVC, а не git
+        entry: >-
+          bash -c 'echo "Данные версионирует DVC — dvc add, затем git rm --cached" >&2;
+          printf "  %s\n" "$@" >&2; exit 1' --
+        language: system
+        files: \.(csv|tsv|parquet|npz|npy|joblib|pkl|pt|onnx|h5)$
+        exclude: ^tests/fixtures/
+
+      - id: uv-lock-check
+        name: uv.lock актуален
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+
+      - id: dvc-dag
+        name: dvc.yaml корректен
+        entry: uv run --locked dvc dag --dot
+        language: system
+        files: ^dvc\.(yaml|lock)$
+        pass_filenames: false
+
+      - id: pytest
+        name: pytest
+        entry: uv run --locked pytest -q
+        language: system
+        files: ^(src/|tests/|configs/|pyproject\.toml$|uv\.lock$)
+        pass_filenames: false

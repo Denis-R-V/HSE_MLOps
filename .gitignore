@@ -1,0 +1,27 @@
+# ОС
+.DS_Store
+Thumbs.db
+~$*
+
+# секреты и окружения
+.env
+.venv/
+.venv-*/
+venv/
+
+# python
+__pycache__/
+*.pyc
+
+# сгенерированные модели (make init)
+model_repository/*/1/model.onnx
+model_repository/*/1/model.onnx.data
+
+# грейдер и эталоны ДЗ лежат в untracked/ (см. правило ниже) и в репозиторий не попадают
+**/untracked*
+
+# airflow runtime
+03_compose_mlops/logs/
+
+# локальный override для macOS (MLflow на 5050, node-exporter без rslave) — не для студентов
+03_compose_mlops/docker-compose.override.yml

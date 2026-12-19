@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'llm-metrics'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['affectionate_ellis:8000']
+
+
+  - job_name: 'node-exporter'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['node_exporter:9100']

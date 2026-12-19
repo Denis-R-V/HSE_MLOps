@@ -1,0 +1,7 @@
+name: gradient_boosting
+estimator:
+  _target_: sklearn.ensemble.HistGradientBoostingClassifier
+  max_iter: 300
+  learning_rate: 0.08
+  early_stopping: true
+  random_state: 42

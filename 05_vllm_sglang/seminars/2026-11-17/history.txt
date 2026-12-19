@@ -1,0 +1,76 @@
+ubuntu@qqq:~$ history
+    1  exit
+    2  pwd
+    3  free -h
+    4  df -h
+    5  nvidia-smi
+    6  curl -LsSf https://hf.co/cli/install.sh | bash -s -- --exclude-skill
+    7  pip 25.1.1
+    8  hf download --help
+    9  sudo apt install python3-huggingface-hub
+   10  hf download --help
+   11  hf download Qwen/Qwen3.8-27B
+   12  curl http://localhost:8000/v1/models
+   13  curl -H "Authorization: Bearer qwe" http://localhost:8000/v1/models
+   14  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+   15      "model": "Qwen/Qwen2.5-7B-Instruct",
+   16      "messages": [
+   17        {"role": "user", "content": "Объясни кратко, что такое MLOps"}
+   18      ],
+   19      "max_tokens": 256,
+   20      "temperature": 0.7
+   21    }'
+   22  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+   23      "model": "Qwen3.8",
+   24      "messages": [
+   25        {"role": "user", "content": "Объясни кратко, что такое MLOps"}
+   26      ],
+   27      "max_tokens": 256,
+   28      "temperature": 0.7
+   29    }'
+   30  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+   31      "model": "qwen3.8",
+   32      "messages": [
+   33        {"role": "user", "content": "Объясни кратко, что такое MLOps"}
+   34      ],
+   35      "max_tokens": 256,
+   36      "temperature": 0.7
+   37    }'
+   38  cler
+   39  clear
+   40  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+   41      "model": "qwen3.8",
+   42      "messages": [
+   43        {"role": "user", "content": "Объясни кратко, что такое MLOps"}
+   44      ],
+   45      "max_tokens": 32000,
+   46      "temperature": 0.7
+   47    }'
+   48  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+   49      "model": "qwen3.8",
+   50      "messages": [
+   51        {"role": "user", "content": "Напиши первую главу иллиады гомера"}
+   52      ],
+   53      "max_tokens": 32000,
+   54      "temperature": 0.7
+   55    }'
+   56  docker ps
+   57  clear
+   58  docker compose up -d
+   59  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+    "model": "qwen3.8",
+    "messages": [
+      {"role": "user", "content": "Что такое МЛопс"}
+    ],
+    "max_tokens": 1024,
+    "temperature": 0.7
+  }'
+   60  curl http://localhost:8000/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer qwe"   -d '{
+    "model": "qwen3.8",
+    "messages": [
+      {"role": "user", "content": "Что такое МЛопс"}
+    ],
+    "max_tokens": 1024,
+    "temperature": 0.7
+  }'
+   61  history

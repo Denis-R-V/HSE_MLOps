@@ -1,0 +1,89 @@
+СЕМИНАР 1: VLLM
+
+Начните с assignment.docx. Интерактивная работа — practice.ipynb.
+Продолжительность занятия — 90 минут после подготовки стенда.
+
+1. КЛИЕНТСКОЕ ОКРУЖЕНИЕ
+В каталоге распакованного семинара:
+  python3.11 -m venv .venv-client
+  source .venv-client/bin/activate
+  python -m pip install -r requirements.txt
+  python -m pip freeze > client.freeze.txt
+  jupyter lab practice.ipynb
+
+2. СЕРВЕР ДО ЗАНЯТИЯ
+Отдельный терминал, тот же каталог. Linux, совместимые драйвер NVIDIA и CUDA.
+Рекомендуем GPU с 24 ГБ VRAM; 16 ГБ — после проверки запуска.
+  bash setup_server.sh vllm
+  source .venv-vllm/bin/activate
+  python prepare_model.py
+  python launch.py vllm --cache off --out runs/initial
+Скрипт установки выбирает доступную версию пакета и сохраняет pip freeze.
+Это подготовка окружения, а не универсальный lock-файл для любых GPU.
+До занятия проверьте запуск на целевом оборудовании и используйте одну и
+ту же установленную версию для всех групп и всех сравниваемых серий.
+Не обновляйте пакеты между измерениями. Не ставьте оба движка в один venv.
+Совместимость CUDA и архитектуры GPU проверяйте по документации установки.
+
+prepare_model.py сохраняет SHA снимка и локальный путь в model.json.
+После первого семинара перенесите model.json во второй каталог на том же
+сервере. При другом сервере скачайте тот же SHA через --revision SHA.
+Нельзя переносить только абсолютный путь на другую машину.
+Запуск использует локальный снимок и его tokenizer/chat template.
+FP16 выбран для одинакового dtype двух движков, quantization не включена.
+Смена модели допустима только с повтором всех серий и явной фиксацией.
+
+launch.py держит процесс в терминале, пишет stdout/stderr в server.log.
+Дождитесь готовности по логу и check_server.py. Ctrl+C останавливает сервер.
+Для следующего запуска используйте новый --out, старые результаты не затираются.
+Проверьте nvidia-smi после остановки; не завершайте чужие процессы.
+Не запускайте новый сервер, пока предыдущий не освободил GPU.
+
+3. ПОДКЛЮЧЕНИЕ
+Сервер слушает только 127.0.0.1:8000. Для удалённого стенда:
+  ssh -L 8000:127.0.0.1:8000 USER@HOST
+В клиентском окружении:
+  python check_server.py --base http://127.0.0.1:8000/v1
+Если сервис защищён ключом, клиент читает API_KEY из окружения.
+Не включайте ключи в ноутбук, отчёт или архив сдачи.
+
+4. ПЕРЕД ИЗМЕРЕНИЯМИ
+В серверном окружении запускайте inspect_data.py для используемых JSONL.
+  python inspect_data.py data/mixed.jsonl --cap 128
+В серверном окружении доступен transformers; в клиентском он не нужен.
+Токенизация включает chat template и generation prompt. Проверяется предел
+input_tokens + cap <= 4096. Число строк или слов не равно числу токенов.
+В паспорте запуска есть command.json, model.json, help.txt, pip-freeze.txt,
+gpu.txt и server.log. Приложите также client.freeze.txt.
+
+5. ФАЙЛЫ
+assignment.docx — задание, расписание и оценивание.
+practice.ipynb — последовательность экспериментов и ячейки анализа.
+benchmark.py и client.py — измерение потоковых ответов без скрытых повторов.
+analyze.py — таблица запусков и график задержки/пропускной способности.
+data/ — входы; result.json — сырые измерения, появляется после запуска.
+report_template.txt — структура отчёта.
+
+
+6. ДИАГНОСТИКА
+Connection refused: сервер ещё грузится или адрес/порт не совпадает.
+404 model: ожидается served-model-name qwen-lab; проверьте /v1/models.
+CUDA/OOM: проверьте чужие процессы, лог и совместимость окружения. После
+изменения memory fraction, seqs или модели повторите сравниваемые серии.
+Ошибка неизвестного флага: сверьте help.txt и документацию своей версии.
+Скрипт распознаёт два варианта отключения prefix cache в vLLM по --help.
+Отсутствие usage: first_text и e2e сохраняются; tokens/s не вычисляется.
+Не подменяйте отсутствующие данные нулями. Ошибки остаются в result.json.
+Если не успели закончить серию, сдайте фактический объём и укажите пропуски.
+
+7. ИСТОЧНИКИ
+https://docs.vllm.ai/en/latest/cli/serve/
+https://docs.vllm.ai/en/latest/configuration/optimization/
+https://docs.vllm.ai/en/latest/getting_started/installation/gpu/
+https://docs.sglang.io/docs/advanced_features/server_arguments
+https://docs.sglang.io/docs/advanced_features/structured_outputs
+https://docs.sglang.io/docs/advanced_features/observability
+https://docs.sglang.io/get_started/install.html
+https://huggingface.co/Qwen/Qwen2.5-3B-Instruct
+
+Клиент обращается к указанному стенду напрямую, без HTTP_PROXY/HTTPS_PROXY.

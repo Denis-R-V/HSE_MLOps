@@ -1,0 +1,5 @@
+n_rows: 2000
+churn_rate: 0.22
+missing_rate: 0.03
+noise: 1.0
+seed: 20240901

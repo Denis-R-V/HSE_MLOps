@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+outputs/
+multirun/
+/data/
+/models/
+
+/dvc_plots/
+.ipynb_checkpoints/
+.DS_Store

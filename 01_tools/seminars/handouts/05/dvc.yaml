@@ -1,0 +1,75 @@
+stages:
+  prepare:
+    cmd: uv run --locked python -m churn.pipeline stage=prepare
+    deps:
+      - src/churn/data.py
+      - src/churn/pipeline.py
+      - configs/data
+      - configs/split
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+    params:
+      - configs/config.yaml: [defaults, paths, seed]
+      - configs/data/synthetic.yaml:
+      - configs/split/stratified.yaml:
+    outs: [data/raw/customers.csv, data/interim/train.parquet, data/interim/test.parquet]
+
+  featurize:
+    cmd: uv run --locked python -m churn.pipeline stage=featurize
+    deps:
+      - data/interim/train.parquet
+      - data/interim/test.parquet
+      - src/churn/data.py
+      - src/churn/features.py
+      - src/churn/pipeline.py
+      - configs/features
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+    params:
+      - configs/config.yaml: [defaults, paths, seed]
+      - configs/features/default.yaml:
+    outs: [data/processed, models/preprocessor.joblib]
+
+  train:
+    cmd: uv run --locked python -m churn.pipeline stage=train
+    deps:
+      - data/processed
+      - data/interim/train.parquet
+      - src/churn/data.py
+      - src/churn/features.py
+      - src/churn/model.py
+      - src/churn/pipeline.py
+      - configs/features
+      - configs/model
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+    params:
+      - configs/config.yaml:
+      - configs/model/gradient_boosting.yaml:
+    outs: [models/model.joblib, models/model_config.json]
+    metrics:
+      - metrics/cv.json: {cache: false}
+
+  evaluate:
+    cmd: uv run --locked python -m churn.pipeline stage=evaluate
+    deps:
+      - data/processed
+      - models/model.joblib
+      - models/model_config.json
+      - src/churn/model.py
+      - src/churn/pipeline.py
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+    params:
+      - configs/config.yaml: [defaults, paths, seed, eval]
+    metrics:
+      - metrics/metrics.json: {cache: false}
+    plots:
+      - metrics/plots/roc.json: {cache: false, x: fpr, y: tpr}
+      - metrics/plots/importance.json:
+          {cache: false, template: bar_horizontal, x: importance, y: feature}
+      - metrics/plots/confusion.png: {cache: false}
