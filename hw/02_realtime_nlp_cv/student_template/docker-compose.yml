@@ -8,27 +8,53 @@ services:
     #       command (tritonserver --model-repository=/models, загрузить
     #       только модель варианта ${CV_MODEL}, метрики на :8002 вкл. GPU-метрики),
     #       проброс GPU (deploy.resources.reservations.devices, driver nvidia).
+    image: nvcr.nju.edu.cn/nvidia/tritonserver@sha256:153d3158d96346bc50df7fa6e1c3a96d6dc638249072be20ebbbcae07b8505ca
+    command:
+      - tritonserver
+      - --model-repository=/models
+      - --model-control-mode=explicit
+      - --load-model=${CV_MODEL}
+      - --allow-gpu-metrics=true
     volumes:
       - ./model_repository:/models
     ports:
       - "8002:8002"
     shm_size: "2gb"
+    gpus: all
     restart: unless-stopped
 
   vllm:
     # TODO: image (vLLM — закрепите версию, не latest), command (--model,
     #       --served-model-name ${LLM_MODEL}, --gpu-memory-utilization, --max-model-len), проброс GPU.
+    image: vllm/vllm-openai:v0.33.0
+    command:
+      - --model=Qwen/Qwen2.5-1.5B-Instruct
+      - --served-model-name=${LLM_MODEL}
+      - --gpu-memory-utilization=0.45
+      - --max-model-len=4096
     environment:
       - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
     volumes:
       - hf_cache:/root/.cache/huggingface
     ipc: host
+    gpus: all
     restart: unless-stopped
 
   gateway:
     build: ./gateway
     # TODO: environment — JWT_SECRET (обязателен), CV_MODEL, TRITON_URL, VLLM_URL, адреса
     #       метрик, GPU_NAME, данные студента. Порт наружу (внутри 8080).
+    environment:
+      STUDENT_NAME: "${STUDENT_NAME}"
+      STUDENT_EMAIL: "${STUDENT_EMAIL}"
+      JWT_SECRET: "${JWT_SECRET}"
+      CV_MODEL: "${CV_MODEL}"
+      LLM_MODEL: "${LLM_MODEL}"
+      TRITON_URL: "triton:8000"
+      VLLM_URL: "http://vllm:8000"
+      TRITON_METRICS_URL: "http://triton:8002/metrics"
+      NODE_METRICS_URL: "http://node-exporter:9100/metrics"
+      GPU_NAME: "${GPU_NAME}"
     ports:
       - "${GATEWAY_PORT:-8080}:8080"
     depends_on:
